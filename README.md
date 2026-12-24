@@ -26,10 +26,13 @@ npm run preview  # serve the built site
 | `src/styles/global.css` | Colours, fonts and other design tokens |
 | `public/projects/`, `public/certificates/` | Images and clips |
 
-## Deploy (Cloudflare Workers, static assets)
+## Deploy (Cloudflare Pages)
 
-`wrangler.jsonc` tells Cloudflare to serve the built `dist/` folder.
+Live at https://baworntatt-portfolio.pages.dev. Every push to `main` rebuilds the site.
 
+- Framework preset: Astro
 - Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
+- Output directory: `dist`
 - Node version comes from `.node-version`
+
+`wrangler.jsonc` is only needed if the site moves to Cloudflare Workers; Pages ignores it.
