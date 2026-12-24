@@ -26,9 +26,10 @@ npm run preview  # serve the built site
 | `src/styles/global.css` | Colours, fonts and other design tokens |
 | `public/projects/`, `public/certificates/` | Images and clips |
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers, static assets)
 
-- Framework preset: Astro
+`wrangler.jsonc` tells Cloudflare to serve the built `dist/` folder.
+
 - Build command: `npm run build`
-- Output directory: `dist`
-- Environment variable: `NODE_VERSION=22`
+- Deploy command: `npx wrangler deploy`
+- Node version comes from `.node-version`
