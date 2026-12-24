@@ -1,0 +1,20 @@
+---
+// ผลงานหลัก: การ์ดขนาดเท่ากันทุกใบ ไม่มีใบไหนเด่นกว่า
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  title?: string;
+}
+const { title = 'Featured Projects' } = Astro.props;
+const featured = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="container-page">
+  {title && <h2 class="section-title mb-10" data-reveal>{title}</h2>}
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {featured.map((p) => <ProjectCard project={p} />)}
+  </div>
+</section>

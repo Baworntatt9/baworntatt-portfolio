@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Shot from './Shot.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, summary, label, course, cover, coverFit } = project.data;
+const href = `/work/${project.id}`;
+---
+
+<div data-reveal class="h-full">
+<a
+  href={href}
+  data-cursor="view"
+  class="group flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_24px_48px_-28px_rgba(47,111,237,0.45)]"
+>
+  <Shot src={cover} alt={`${title} screenshot`} fit={coverFit} class="border-b border-line" />
+  <div class="flex flex-1 flex-col p-7">
+    {label && <span class="pill w-fit">{label}</span>}
+    <h3 class="mt-4 text-2xl font-bold tracking-tight">{title}</h3>
+    {course && <p class="mt-1 text-sm font-medium text-brand">{course}</p>}
+    <p class="mt-2 text-ink-2">{summary}</p>
+    <span class="mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold text-brand">
+      View case study
+      <Icon name="arrow" size={16} class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </span>
+  </div>
+</a>
+</div>

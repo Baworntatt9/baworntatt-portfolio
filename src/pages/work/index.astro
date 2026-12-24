@@ -1,0 +1,126 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BigTitle from '../../components/BigTitle.astro';
+import FeaturedProjects from '../../components/FeaturedProjects.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Icon from '../../components/Icon.astro';
+
+const rest = (await getCollection('projects'))
+  .filter((p) => !p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+const isHackathon = (p: (typeof rest)[number]) => p.data.categories.includes('Hackathon');
+const hackathons = rest.filter(isHackathon);
+const more = rest.filter((p) => !isHackathon(p));
+
+const counts = new Map<string, number>();
+more.forEach((p) => p.data.categories.forEach((c) => counts.set(c, (counts.get(c) ?? 0) + 1)));
+const categories = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<Base title="Projects" description="Projects I have designed and built.">
+  <section class="container-page pt-6 text-center">
+    <BigTitle lines={['Work']} class="text-[clamp(5rem,17vw,12rem)]" />
+  </section>
+
+  <div class="mt-14">
+    <FeaturedProjects title="" />
+  </div>
+
+  {
+    hackathons.length > 0 && (
+      <section class="container-page mt-28">
+        <div class="flex items-end justify-between gap-4" data-reveal>
+          <h2 class="font-display text-[clamp(2rem,4vw,2.6rem)] font-extrabold tracking-tight">Hackathons</h2>
+          <p class="pb-2 text-sm text-ink-3">{hackathons.length} projects</p>
+        </div>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          {hackathons.map((p) => <ProjectCard project={p} />)}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    more.length > 0 && (
+      <section class="container-page mt-28">
+        <div class="flex items-end justify-between gap-4" data-reveal>
+          <h2 class="font-display text-[clamp(2rem,4vw,2.6rem)] font-extrabold tracking-tight">More projects</h2>
+          <p class="pb-2 text-sm text-ink-3">{more.length} projects</p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects" data-reveal>
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">
+            All projects ({more.length})
+          </button>
+          {categories.map(([c, n]) => (
+            <button type="button" class="filter" data-filter={c} aria-pressed="false">
+              {c} ({n})
+            </button>
+          ))}
+        </div>
+
+        <ul class="mt-8 grid gap-x-10 md:grid-cols-2" data-list>
+          {more.map((p) => (
+            <li class="border-b border-line" data-cats={p.data.categories.join('|')}>
+              <a href={`/work/${p.id}`} class="group flex gap-5 py-6">
+                <span class="relative size-24 shrink-0 overflow-hidden rounded-xl border border-line bg-brand-50 sm:h-24 sm:w-32">
+                  {p.data.cover ? (
+                    <img src={p.data.cover} alt="" loading="lazy" class:list={['h-full w-full transition-transform duration-500 group-hover:scale-105', p.data.coverFit === 'contain' ? 'bg-white object-contain p-1.5' : 'object-cover']} />
+                  ) : (
+                    <span class="grid h-full place-items-center text-brand-200">
+                      <Icon name="image" size={22} />
+                    </span>
+                  )}
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[11px] font-semibold tracking-[0.08em] text-brand uppercase">{p.data.categories.join(' · ')}</span>
+                  <span class="mt-1 flex items-start justify-between gap-3">
+                    <span class="text-lg font-bold transition-colors group-hover:text-brand">{p.data.title}</span>
+                    <Icon name="arrow" size={18} class="mt-1 shrink-0 text-ink-3 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand" />
+                  </span>
+                  {p.data.course && <span class="mt-0.5 block text-xs font-medium text-ink-3">{p.data.course}</span>}
+                  <span class="mt-1 line-clamp-2 block text-sm text-ink-2">{p.data.summary}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .filter {
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 0.5rem 1rem;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: all 0.2s ease;
+  }
+  .filter:hover {
+    border-color: var(--brand-200);
+    color: var(--brand);
+  }
+  .filter[aria-pressed='true'] {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const rows = document.querySelectorAll<HTMLElement>('[data-list] li');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter!;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      rows.forEach((r) => (r.hidden = f !== 'all' && !r.dataset.cats!.split('|').includes(f)));
+    }),
+  );
+</script>

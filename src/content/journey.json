@@ -1,0 +1,30 @@
+[
+  {
+    "id": "bigc",
+    "start": "2026-05",
+    "period": "May 2026 – Jul 2026",
+    "title": "Developer",
+    "org": "Big C Supercenter Plc.",
+    "description": "Built containerized full-stack web apps with Next.js, Go and PostgreSQL using Git Flow on GitLab. Integrated a local AI model via MCP to fetch and analyze data for the frontend, and worked spec-driven with AI agents and custom agent skills. Also researched HarmonyOS app development with ArkTS and ArkUI.",
+    "logo": "/logos/bigc.svg",
+    "logoSquare": true
+  },
+  {
+    "id": "itmx",
+    "start": "2025-05",
+    "period": "May 2025 – Jul 2025",
+    "title": "Frontend Developer",
+    "org": "National ITMX Co., Ltd.",
+    "description": "Designed and built responsive interfaces for a web application in Next.js. Implemented user authentication, integrated backend APIs, and wrote unit and integration tests with Jest.",
+    "logo": "/logos/nitmx.png"
+  },
+  {
+    "id": "chula",
+    "start": "2024-08",
+    "period": "Aug 2024 – Present",
+    "title": "B.Eng. Computer Engineering and Digital Technology",
+    "org": "Chulalongkorn University",
+    "description": "Third-year student. Current GPAX 3.82.",
+    "logo": "/logos/chula.png"
+  }
+]

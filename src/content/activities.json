@@ -1,0 +1,24 @@
+[
+  {
+    "id": "kbtg-kampus-2026",
+    "date": "2026-11",
+    "type": "Hackathon",
+    "title": "KBTG Kampus Hackathon 2026",
+    "organizer": "KBTG · Intern Edition · Software Engineering & Quality track",
+    "result": "Semi-Finalist",
+    "description": "Designed a banking app feature in a team of 3 that helps first jobbers check a purchase against their budget and warns them before they pay a reported scam account. I built the prototype with 53 unit tests and 12 end-to-end tests.",
+    "certificate": "/certificates/kbtg-kampus-2026.webp",
+    "project": "kbtg-hackathon"
+  },
+  {
+    "id": "hack4hope-2026",
+    "date": "2026-08",
+    "type": "Hackathon",
+    "title": "HACK4HOPE: Homeless Solutions Hackathon 2026",
+    "organizer": "HHNP · ThaiHealth · Institute of Asian Studies, Chulalongkorn University",
+    "result": "Finalist",
+    "description": "Proposed Street to Salary, a pathway from skills assessment and short training to a job and 90 days of follow-up for homeless people, and built most of the clickable prototype.",
+    "certificate": "/certificates/hack4hope-2026.webp",
+    "project": "street-to-salary"
+  }
+]

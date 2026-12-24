@@ -1,0 +1,46 @@
+---
+// กรอบรูป ถ้ายังไม่มีรูปจะแสดงช่องว่างให้รู้ว่าต้องเติม
+import Icon from './Icon.astro';
+
+interface Props {
+  src?: string;
+  alt: string;
+  label?: string;
+  ratio?: string; // CSS aspect-ratio เช่น "16 / 10"
+  tone?: 'light' | 'dark'; // dark = วางบนพื้นน้ำเงิน
+  fit?: 'cover' | 'contain'; // contain = แสดงทั้งรูป ไม่ crop
+  class?: string;
+}
+const { src, alt, label = 'Screenshot', ratio = '16 / 10', tone = 'light', fit = 'cover', class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={['relative overflow-hidden', tone === 'light' ? 'bg-brand-50' : 'bg-white/10', className]}
+  style={`aspect-ratio: ${ratio}`}
+>
+  {
+    src ? (
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        class:list={[
+          'h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]',
+          fit === 'contain' ? 'bg-white object-contain p-4' : 'object-cover object-top',
+        ]}
+      />
+    ) : (
+      <div
+        class:list={[
+          'absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm',
+          tone === 'light' ? 'text-brand-400' : 'text-white/60',
+        ]}
+      >
+        <Icon name="image" size={28} />
+        <span class="font-medium">{label}</span>
+        <span class="text-xs opacity-70">{ratio.replace(/\s/g, '')}</span>
+      </div>
+    )
+  }
+</div>

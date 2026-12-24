@@ -1,0 +1,284 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { site, nav } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.intro } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role} Portfolio`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body class="relative min-h-dvh overflow-x-hidden">
+    <!-- พื้นหลัง: ตารางจุดที่ขยายและเปลี่ยนสีตามเมาส์ -->
+    <canvas class="pointer-events-none fixed inset-0 z-0 h-full w-full" data-dots aria-hidden="true"></canvas>
+
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
+      Skip to content
+    </a>
+
+    <!-- ===== Header ===== -->
+    <header class="fixed inset-x-0 top-0 z-50">
+      <div class="container-page mt-1.5 flex h-20 items-center justify-between gap-4">
+        <a href="/" class="group flex items-center gap-2.5" aria-label={`${site.name} — home`}>
+          <img src="/logo.svg" alt="" width="48" height="48" class="size-12 drop-shadow-[0_6px_10px_rgba(47,111,237,0.18)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-6" />
+        </a>
+
+        <nav
+          aria-label="Main"
+          class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-white/80 p-1.5 shadow-[0_8px_24px_-16px_rgba(22,26,35,0.35)] backdrop-blur-md md:flex"
+        >
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'rounded-full px-4 py-1.5 text-[12.5px] font-medium tracking-[0.06em] uppercase transition-colors',
+                  isActive(item.href) ? 'bg-brand text-white' : 'text-ink-2 hover:bg-brand-50 hover:text-brand',
+                ]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="flex items-center gap-1">
+          {
+            site.socials.map((s) => (
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener"
+                class="hidden size-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-brand-50 hover:text-brand md:grid"
+                aria-label={s.label}
+              >
+                <Icon name={s.icon as 'github' | 'linkedin'} />
+              </a>
+            ))
+          }
+          <button
+            type="button"
+            class="grid size-11 place-items-center rounded-full border border-line bg-white/90 shadow-sm backdrop-blur md:hidden"
+            aria-label="Open menu"
+            aria-expanded="false"
+            data-menu-toggle
+          >
+            <Icon name="menu" size={20} />
+          </button>
+        </div>
+      </div>
+
+      <!-- เมนูมือถือ -->
+      <div class="container-page hidden md:hidden" data-menu>
+        <nav aria-label="Mobile" class="rounded-3xl border border-line bg-white p-3 shadow-xl">
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'block rounded-2xl px-4 py-3 text-lg font-medium',
+                  isActive(item.href) ? 'bg-brand-50 text-brand' : 'text-ink',
+                ]}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <div class="mt-2 flex gap-2 border-t border-line px-2 pt-3">
+            {
+              site.socials.map((s) => (
+                <a href={s.href} target="_blank" rel="noopener" class="grid size-10 place-items-center rounded-full bg-brand-50 text-brand" aria-label={s.label}>
+                  <Icon name={s.icon as 'github' | 'linkedin'} />
+                </a>
+              ))
+            }
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="relative z-10 pt-24">
+      <slot />
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="relative z-10 mt-32 border-t border-line bg-white/70 backdrop-blur-sm">
+      <div class="container-page flex flex-col items-center justify-between gap-6 py-10 md:flex-row">
+        <a href="/" class="flex items-center gap-2.5">
+          <img src="/logo.svg" alt="" width="32" height="32" class="size-8" />
+          <span class="text-sm text-ink-2">© {year} {site.name}</span>
+        </a>
+        <nav aria-label="Footer" class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+          {nav.map((item) => <a href={item.href} class="text-ink-2 transition-colors hover:text-brand">{item.label}</a>)}
+        </nav>
+        <div class="flex gap-1">
+          {
+            site.socials.map((s) => (
+              <a href={s.href} target="_blank" rel="noopener" class="grid size-9 place-items-center rounded-full text-ink-2 hover:bg-brand-50 hover:text-brand" aria-label={s.label}>
+                <Icon name={s.icon as 'github' | 'linkedin'} size={17} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </footer>
+
+    <!-- custom cursor -->
+    <div class="cursor-ring" data-cursor-ring aria-hidden="true"><span>View</span></div>
+    <div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
+
+    <script>
+      const root = document.documentElement;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = matchMedia('(pointer: fine)').matches;
+      const mouse = { x: -9999, y: -9999 };
+
+      /* ---------- mobile menu ---------- */
+      const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const menu = document.querySelector('[data-menu]');
+      menuBtn?.addEventListener('click', () => {
+        const open = menu?.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      /* ---------- custom cursor: จุด + วงแหวนตามหลัง ---------- */
+      const dot = document.querySelector<HTMLElement>('[data-cursor-dot]');
+      const ring = document.querySelector<HTMLElement>('[data-cursor-ring]');
+      if (fine && !reduce && dot && ring) {
+        root.classList.add('has-cursor');
+        const pos = { x: 0, y: 0 };
+        let started = false;
+        addEventListener('pointermove', (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+          if (!started) {
+            pos.x = mouse.x;
+            pos.y = mouse.y;
+            started = true;
+          }
+          root.classList.add('cursor-on');
+          dot.style.transform = `translate(${mouse.x}px, ${mouse.y}px)`;
+          const t = e.target as HTMLElement;
+          root.classList.toggle('cursor-view', !!t.closest('[data-cursor="view"]'));
+          root.classList.toggle('cursor-link', !t.closest('[data-cursor="view"]') && !!t.closest('a, button, label, [role="button"]'));
+          root.classList.toggle('cursor-text', !!t.closest('input, textarea, select'));
+        });
+        root.addEventListener('pointerleave', () => root.classList.remove('cursor-on'));
+        const loop = () => {
+          pos.x += (mouse.x - pos.x) * 0.2;
+          pos.y += (mouse.y - pos.y) * 0.2;
+          ring.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+          requestAnimationFrame(loop);
+        };
+        loop();
+      } else {
+        addEventListener('pointermove', (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        });
+      }
+
+      /* ---------- พื้นหลังตารางจุด ---------- */
+      const canvas = document.querySelector<HTMLCanvasElement>('[data-dots]');
+      const ctx = canvas?.getContext('2d');
+      if (canvas && ctx) {
+        const GAP = 28;
+        const RADIUS = 170;
+        const brand = getComputedStyle(root).getPropertyValue('--brand').trim() || '#2f6fed';
+        let w = 0,
+          h = 0,
+          dpr = 1;
+        const smooth = { x: -9999, y: -9999 };
+        const resize = () => {
+          dpr = Math.min(devicePixelRatio || 1, 2);
+          w = innerWidth;
+          h = innerHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        const draw = (t: number) => {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = brand;
+          const off = (scrollY * 0.15) % GAP; // เลื่อนช้ากว่าหน้า ให้มีมิติ
+          for (let y = -off; y < h + GAP; y += GAP) {
+            for (let x = GAP / 2; x < w; x += GAP) {
+              const d = Math.hypot(x - smooth.x, y - smooth.y);
+              const k = d < RADIUS ? (1 - d / RADIUS) ** 2 : 0;
+              const wave = reduce ? 0 : (Math.sin(x * 0.01 + y * 0.006 - t * 0.0009) + 1) * 0.5;
+              ctx.globalAlpha = 0.1 + wave * 0.06 + k * 0.55;
+              ctx.beginPath();
+              ctx.arc(x, y, 1 + k * 2.4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+        };
+        const tick = (t: number) => {
+          smooth.x += (mouse.x - smooth.x) * 0.12;
+          smooth.y += (mouse.y - smooth.y) * 0.12;
+          if (!document.hidden) draw(t);
+          if (!reduce) requestAnimationFrame(tick);
+        };
+        resize();
+        addEventListener('resize', resize);
+        if (reduce) {
+          draw(0);
+          addEventListener('resize', () => draw(0));
+        } else requestAnimationFrame(tick);
+      }
+
+      /* ---------- ตัวอักษรหัวข้อใหญ่ยกตัวตามเมาส์ ---------- */
+      if (fine && !reduce) {
+        const letters = [...document.querySelectorAll<HTMLElement>('[data-lift] .letter')];
+        if (letters.length) {
+          let raf = 0;
+          addEventListener('pointermove', () => {
+            cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => {
+              for (const el of letters) {
+                const r = el.getBoundingClientRect();
+                const d = Math.hypot(r.left + r.width / 2 - mouse.x, r.top + r.height / 2 - mouse.y);
+                const k = Math.max(0, 1 - d / 220);
+                el.style.setProperty('--lift', `${(-k * k * 18).toFixed(1)}px`);
+              }
+            });
+          });
+        }
+      }
+
+      /* ---------- reveal ตอนเลื่อนจอ ---------- */
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-in');
+              io.unobserve(en.target);
+            }
+          }),
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import BigTitle from '../components/BigTitle.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const loop = [...site.marquee, ...site.marquee];
+
+---
+
+<Base>
+  <!-- ===== Hero ===== -->
+  <section class="container-page pt-12 text-center sm:pt-20">
+    <BigTitle lines={[site.firstName, site.lastName]} class="text-[clamp(2.5rem,13vw,10rem)]" />
+  </section>
+
+  <!-- ===== Marquee ===== -->
+  <div class="container-page mt-12">
+    <div class="marquee overflow-hidden border-y border-line py-3.5 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+      <div class="marquee-track flex w-max">
+        {
+          [0, 1].map(() => (
+            <div class="flex shrink-0 items-center" aria-hidden="true">
+              {loop.map((word) => (
+                <span class="flex items-center gap-6 pr-6 text-base font-medium whitespace-nowrap text-brand sm:text-lg">
+                  {word}
+                  <span class="size-1.5 rounded-full bg-brand-200" />
+                </span>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+      <p class="sr-only">{site.marquee.join(', ')}</p>
+    </div>
+  </div>
+
+  <!-- ===== Intro ===== -->
+  <section class="container-page mt-24 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-12" data-reveal>
+    <p class="flex items-center gap-3 self-start text-sm font-semibold tracking-[0.12em] text-brand uppercase md:pt-3">
+      <span class="h-px w-8 bg-brand"></span>
+      Hello there
+    </p>
+    <div>
+      <p class="max-w-[38rem] text-[clamp(1.125rem,1.4vw+0.6rem,1.375rem)] leading-[1.7] text-ink-2">{site.intro}</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href={site.resumeUrl} download class="btn-primary"><Icon name="download" size={17} /> Download Resume</a>
+        <a href="/contact" class="btn-ghost">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Featured ===== -->
+  <div class="mt-32">
+    <FeaturedProjects />
+  </div>
+  <div class="container-page mt-12 flex justify-center" data-reveal>
+    <a href="/work" class="btn-primary">View All Projects <Icon name="arrow" size={16} /></a>
+  </div>
+</Base>

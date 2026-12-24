@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import BigTitle from '../components/BigTitle.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const info = [
+  { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { icon: 'phone', label: 'Phone', value: site.phone, href: `tel:${site.phoneIntl}` },
+  { icon: 'pin', label: 'Location', value: site.location, href: site.mapUrl },
+] as const;
+---
+
+<Base title="Contact" description={`Get in touch with ${site.name}.`}>
+  <section class="container-page pt-6 text-center">
+    <BigTitle lines={['Contact']} class="text-[clamp(4rem,14vw,11rem)]" />
+  </section>
+
+  <section class="container-page mt-14 grid gap-6 lg:grid-cols-5">
+    <!-- form: เปิดแอปอีเมลพร้อมข้อความที่กรอก (ไม่ต้องมี backend) -->
+    <form class="rounded-[28px] border border-line bg-white p-7 sm:p-10 lg:col-span-3" data-contact-form data-reveal>
+      <h2 class="font-display text-3xl font-extrabold tracking-tight">Get in Touch</h2>
+      <p class="mt-2 text-ink-2">Have a role, a project, or a question? Send me a message.</p>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        <label class="field">
+          <span>Name <b>*</b></span>
+          <input name="name" required autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>Email <b>*</b></span>
+          <input name="email" type="email" required autocomplete="email" />
+        </label>
+        <label class="field sm:col-span-2">
+          <span>Subject</span>
+          <input name="subject" />
+        </label>
+        <label class="field sm:col-span-2">
+          <span>Message <b>*</b></span>
+          <textarea name="message" rows="6" required></textarea>
+        </label>
+      </div>
+      <button type="submit" class="btn-primary mt-7 w-full sm:w-auto">Send Message <Icon name="arrow" size={16} /></button>
+    </form>
+
+    <aside class="relative overflow-hidden rounded-[28px] bg-brand p-7 text-white sm:p-10 lg:col-span-2" data-reveal>
+      <span class="pointer-events-none absolute -right-20 -bottom-20 size-72 rounded-full bg-white/10"></span>
+      <span class="pointer-events-none absolute -right-6 -bottom-6 size-36 rounded-full bg-white/10"></span>
+
+      <h2 class="relative font-display text-3xl font-extrabold tracking-tight">Contact Information</h2>
+      <ul class="relative mt-8 space-y-6">
+        {
+          info.map((i) => (
+            <li class="flex items-start gap-4">
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-white/15">
+                <Icon name={i.icon} size={19} />
+              </span>
+              <span>
+                <span class="block text-sm text-white/70">{i.label}</span>
+                {'href' in i && i.href ? (
+                  <a href={i.href} {...(i.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} class="font-medium hover:underline">{i.value}</a>
+                ) : (
+                  <span class="font-medium">{i.value}</span>
+                )}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="relative mt-10 text-sm text-white/70">Connect with me</p>
+      <div class="relative mt-3 flex gap-2">
+        {
+          site.socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener" class="grid size-11 place-items-center rounded-full bg-white text-brand transition-transform hover:-translate-y-0.5" aria-label={s.label}>
+              <Icon name={s.icon as 'github' | 'linkedin'} size={19} />
+            </a>
+          ))
+        }
+      </div>
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .field b {
+    color: var(--brand);
+    font-weight: 600;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    padding: 0.8rem 1rem;
+    font-size: 15px;
+    font-weight: 400;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    background: #fff;
+    box-shadow: 0 0 0 4px var(--brand-100);
+  }
+  .field textarea {
+    resize: vertical;
+  }
+</style>
+
+<script>
+  import { site } from '../data/site';
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const subject = String(d.get('subject') || `Hello from ${d.get('name')}`);
+    const body = `${d.get('message')}\n\n— ${d.get('name')} (${d.get('email')})`;
+    location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

@@ -1,0 +1,30 @@
+---
+// หัวข้อตัวใหญ่ แยกเป็นตัวอักษรตอน build: เด้งขึ้นตอนโหลด และยกตัวเมื่อเมาส์เข้าใกล้
+interface Props {
+  lines: string[];
+  as?: 'h1' | 'h2' | 'p';
+  class?: string;
+}
+const { lines, as: Tag = 'h1', class: className = '' } = Astro.props;
+let i = 0;
+---
+
+<Tag class:list={['select-none leading-[0.9]', className]} aria-label={lines.join(' ')} data-lift>
+  {
+    lines.map((line, li) => (
+      <span class="block whitespace-nowrap" aria-hidden="true">
+        {[...line].map((ch) => {
+          const idx = i++;
+          return ch === ' ' ? (
+            <span class="inline-block w-[0.28em]" />
+          ) : (
+            <span class="letter mega" style={`--i:${idx}`}>
+              {ch}
+            </span>
+          );
+        })}
+        {li < lines.length - 1 && ' '}
+      </span>
+    ))
+  }
+</Tag>

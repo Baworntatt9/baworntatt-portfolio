@@ -1,0 +1,7 @@
+[
+  { "id": "aws-cloud-foundations", "name": "AWS Academy Graduate: Cloud Foundations", "issuer": "AWS Academy", "date": "2026-11", "image": "/certificates/aws-academy-cloud-foundations.webp", "credentialUrl": "https://www.credly.com/go/FZBoNhd1", "skills": ["Cloud", "AWS"] },
+  { "id": "hackerrank-ps-intermediate", "name": "Problem Solving (Intermediate)", "issuer": "HackerRank", "date": "2024-12", "image": "/certificates/hackerrank-problem-solving-intermediate.webp", "credentialUrl": "https://www.hackerrank.com/certificates/eb52ef06a92e", "skills": ["Algorithms", "Data structures"] },
+  { "id": "hackerrank-ps-basic", "name": "Problem Solving (Basic)", "issuer": "HackerRank", "date": "2024-12", "image": "/certificates/hackerrank-problem-solving-basic.webp", "credentialUrl": "https://www.hackerrank.com/certificates/f6a5f88e0854", "skills": ["Algorithms"] },
+  { "id": "sololearn-web-dev", "name": "Web Development", "issuer": "Sololearn", "date": "2024-12", "image": "/certificates/sololearn-web-development.webp", "credentialUrl": "https://www.sololearn.com/certificates/CC-UMMABXBR", "skills": ["HTML", "CSS", "JavaScript"] },
+  { "id": "borntodev-devlab-4", "name": "DevLab 4 Open Access Program: ranked 156 of 75,939", "issuer": "BorntoDev", "date": "2024-05", "image": "/certificates/borntodev-devlab-4.webp", "skills": ["Programming"] }
+]
